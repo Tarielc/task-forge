@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { PanelLeftClose, PanelLeftOpen, Inbox, Folder, Users, LucideIcon, Settings } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -24,7 +24,9 @@ export default function Sidebar({
                     {active ? <PanelLeftClose size={24} /> : <PanelLeftOpen size={24} />}
                 </button>
 
-                <Navigation active={active} />
+                <Suspense fallback={<div>Loading...</div>}>
+                    <Navigation active={active} />
+                </Suspense>
             </aside>
     )
 }

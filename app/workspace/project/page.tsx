@@ -6,9 +6,8 @@ export default function Project() {
     return (
         <ul>
             {PROJECTS.map((project) => (
-                <li>
+                <li key={project.id}>
                     <Link
-                        key={project.id}
                         href={`/workspace/project/${project.id}`}
                     >
                         {project.name}
