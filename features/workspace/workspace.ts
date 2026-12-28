@@ -4,6 +4,6 @@ export type Workspace = {
     id: string,
     name: string,
     description: string,
-    owner: UserId, //userId
-    members: UserId[], //userId[]
+    owner: UserId,
+    members: UserId[],
 }
