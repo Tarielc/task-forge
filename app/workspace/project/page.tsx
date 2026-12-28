@@ -1,7 +1,20 @@
+import { PROJECTS } from "@/features/data/data";
+import Link from "next/link";
 
 
 export default function Project() {
     return (
-        <h1>List of Projects or Tasks</h1>
+        <ul>
+            {PROJECTS.map((project) => (
+                <li>
+                    <Link
+                        key={project.id}
+                        href={`/workspace/project/${project.id}`}
+                    >
+                        {project.name}
+                    </Link>
+                </li>
+            ))}
+        </ul>
     )
 }

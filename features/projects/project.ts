@@ -13,6 +13,6 @@ export type Project = {
     dueDate: Date | null,
     projectLead: UserId,
     projectMembers: UserId[],
-    tasks: Task[],
+    taskIds: string[],
     activityHistory: string,
 }

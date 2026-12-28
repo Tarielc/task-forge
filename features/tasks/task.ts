@@ -13,7 +13,6 @@ export type Task = {
     createdBy: UserId,
     assignees: UserId[],
     dueDate: Date | null,
-    labels: string,
     createdAt: Date,
     updatedAt: Date,
 }
