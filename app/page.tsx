@@ -1,14 +1,10 @@
-import Logo from "@/components/others/Logo";
-import Button from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <div>
-      <main className="p-4">
-        <Logo />
-
-        <Button>Click Me</Button>
-      </main>
+        <h1>Welcome to TaskForge!</h1>
+        <Link href="/workspace">workspace</Link>
     </div>
   );
 }
