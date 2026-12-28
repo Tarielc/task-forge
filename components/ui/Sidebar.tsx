@@ -55,17 +55,18 @@ function Navigation({active}:{active:boolean}) {
                         <li key={link.name}>
                             <Link
                                 href={link.href}
+                                aria-current={isActive ? "page" : undefined}
                                 className={`
                                     flex items-center gap-3 p-2 rounded-md
                                     h-12
                                     ${isActive
-                                        ? "bg-[#383838] text-(--accent-color)"
-                                        : "text-gray-400 hover:bg-[#303030]"
+                                        ? "bg-(--background-accent) text-(--accent-color)"
+                                        : "text-(--foreground-muted) hover:bg-(--background-accent)"
                                     }
                                 `}
                             >
                                 <div className="w-6 h-6 shrink-0 flex items-center justify-center">
-                                    <Icon size={20} className="shrink-0"/>
+                                    <Icon size={20} className="shrink-0" aria-hidden="true"/>
                                 </div>
                                 {active && <span>{link.name}</span>}
                             </Link>
