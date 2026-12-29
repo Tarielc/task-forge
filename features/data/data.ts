@@ -10,6 +10,7 @@ export const WORKSPACES: Workspace[] = [
         id: "MMW",
         name: "My Main Workspace",
         description: "This is workspace, where all my projects go.",
+        projectIds: ["TP", "CK"],
         owner: fakeUser,
         members: fakeUsers,
     }

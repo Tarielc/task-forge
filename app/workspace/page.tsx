@@ -1,13 +1,35 @@
-import Logo from "@/components/others/Logo";
-import Button from "@/components/ui/Button";
 import CenteredComponent from "@/components/ui/CenteredComponent";
-import { Link } from "lucide-react";
+import { fetchWorkspaces } from "@/features/data/fetchData";
+import { Workspace } from "@/features/workspace/workspace";
+import Link from "next/link";
+import { Suspense } from "react";
 
-export default function Workspace() {
+export default function Page() {
     return (
-        <CenteredComponent>
-            <p className="text-4xl">Welcome to your workspace!</p>
-            <p className="text-md">Start by navigating in sidebar</p>
-        </CenteredComponent>
+           <Suspense fallback={<CenteredComponent><p>Loading workspaces...</p></CenteredComponent>}>
+            <WorkspacePage />
+           </Suspense>
+    )
+}
+
+async function WorkspacePage(){
+    const userWorkspaces = await fetchWorkspaces()
+
+    if (!userWorkspaces){
+        return (
+            <CenteredComponent>
+                <p>Proclem while fetching worspaces</p>
+            </CenteredComponent>
+        )
+    }
+
+    return (
+        <div>
+            {userWorkspaces.map((workspace:Workspace) => (
+                <Link href={`/workspace/${workspace.id}`}>
+                    {workspace.name}
+                </Link>
+            ))}
+        </div>
     )
 }
