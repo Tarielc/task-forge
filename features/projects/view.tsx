@@ -21,3 +21,11 @@ export const VIEWS = {
 } satisfies Record<string, View>
 
 export type ViewType = keyof typeof VIEWS
+
+export const DEFAULT_VIEW: ViewType = "board"
+
+export function parseView(value: string | null): ViewType {
+    return value !==null && Object.hasOwn(VIEWS, value)
+        ? (value as ViewType)
+        : DEFAULT_VIEW
+}
