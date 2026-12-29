@@ -3,7 +3,6 @@
 import { Task } from "@/features/tasks/task"
 import { parseView, VIEWS, ViewType } from "../view"
 import { useSearchParams } from "next/navigation"
-import { ListIcon } from "lucide-react"
 
 export default function ProjectViewSelector({
     tasks,

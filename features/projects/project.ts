@@ -15,3 +15,9 @@ export type Project = {
     taskIds: string[],
     activityHistory: string,
 }
+
+export type ProjectPageProps = {
+    params: Promise<{
+        projectId: string
+    }>
+}
