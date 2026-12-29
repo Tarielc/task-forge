@@ -12,8 +12,14 @@ export default function TaskCardView({
     }
 
     return (
-        <div className="p-4 border w-40 bg-(--foreground-muted)">
-            <h1>Task Card</h1>
-        </div>
+        <article className="w-full p-4 bg-(--task-bg) shadow-xs rounded-lg">
+            <h2 className="font-semibold text-md">{task.title}</h2>
+            <div className="flex gap-2 text-sm">
+                <span>{task.status}</span>
+                <span>{task.priority}</span>
+                <span>{task.dueDate ? task.dueDate.toDateString() : "None"}</span>
+            </div>
+            <p>{task.description}</p>
+        </article>
     )
 }

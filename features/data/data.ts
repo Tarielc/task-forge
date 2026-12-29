@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
         dueDate: new Date(2026, 11, 31),
         projectLead: fakeUser,
         projectMembers: fakeUsers,
-        taskIds: ["TPT-001", "TPT-002"],
+        taskIds: ["TPT-001", "TPT-002", "TPT-003"],
         activityHistory: "no logging yet",
     },
     {
@@ -70,5 +70,18 @@ export const TASKS: Task[] = [
         dueDate: new Date(2026, 11, 30),
         createdAt: new Date(2026, 11, 29),
         updatedAt: new Date(),
+    },
+    {
+        id: "TPT-003",
+        title: "Sample Data",
+        description: "Write fake data, for testing purposes.",
+        projectId: "TP",
+        status: 'Done',
+        priority: 'High',
+        createdBy: fakeUser,
+        assignees: fakeUsers,
+        dueDate: new Date(2026, 11, 30),
+        createdAt: new Date(2026, 11, 29),
+        updatedAt: new Date(2026, 11, 30),
     },
 ]

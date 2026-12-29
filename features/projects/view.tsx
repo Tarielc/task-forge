@@ -1,12 +1,15 @@
-import TaskCardView from "../tasks/components/TaskCardView"
-import TaskListView from "../tasks/components/TaskRowView"
 import { Task } from "../tasks/task"
 import ProjectBoardView from "./components/views/ProjectBoardView"
 import ProjectTableView from "./components/views/ProjectListView"
 
+export type ViewProps = {
+    tasks: Task[]
+    className?: string
+}
+
 export type View = {
     name: string,
-    projectComponent: React.ComponentType<{tasks: Task[]}>
+    projectComponent: React.ComponentType<ViewProps>
 }
 
 export const VIEWS = {

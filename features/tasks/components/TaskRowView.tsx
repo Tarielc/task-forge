@@ -12,8 +12,13 @@ export default function TaskRowView({
     }
 
     return (
-        <div className="p-4 border">
-            <h1>Task Row</h1>
-        </div>
+        <tr>
+            <td>{task.title}</td>
+            <td>{task.status}</td>
+            <td>{task.priority}</td>
+            <td>{task.dueDate ? task.dueDate.toString() : "None" }</td>
+            <td>{task.assignees ? task.assignees.map(assignee => (<span>{assignee.id}</span>)) : "No Assignees" }</td>
+            <td>{task.updatedAt.toString()}</td>
+        </tr>
     )
 }

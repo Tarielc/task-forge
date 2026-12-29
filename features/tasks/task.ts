@@ -1,6 +1,11 @@
 import { UserId } from "../authentication/user"
 
-type TaskStatus = 'To-Do' | 'In Progress' | 'Done'
+export const TASK_STATUSES = [
+    'To-Do',
+    'In Progress',
+    'Done'
+] as const
+export type TaskStatus =  typeof TASK_STATUSES[number]
 type TaskPriority = 'Low' | 'Medium' | 'High' | 'Highest'
 
 export type Task = {

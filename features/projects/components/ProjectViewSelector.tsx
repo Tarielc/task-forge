@@ -6,8 +6,10 @@ import { useSearchParams } from "next/navigation"
 
 export default function ProjectViewSelector({
     tasks,
+    className
 }: {
     tasks: Task[],
+    className?: string
 }) {
 
     const searchParams = useSearchParams()
@@ -22,8 +24,8 @@ export default function ProjectViewSelector({
     }
 
     return (
-        <div>
-            <div className="flex gap-4 ">
+        <div className={`${className} flex flex-col`}>
+            <div className="flex gap-4">
                 {Object.entries(VIEWS).map(([key, value]) => (
                     <button
                         key={key}
@@ -37,6 +39,7 @@ export default function ProjectViewSelector({
 
             <CurrentProjectView
                 tasks={tasks}
+                className="w-full flex-1"
             />
         </div>
     )
