@@ -9,7 +9,7 @@ export default function WorkspaceLayout({
         <div className="flex h-screen">
             <Sidebar/>
 
-            <main className="w-full h-full flex-1 bg-[#292828]">
+            <main className="w-full h-full flex-1 bg-(--background)">
                 {children}
             </main>
         </div>

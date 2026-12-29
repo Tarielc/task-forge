@@ -61,7 +61,7 @@ export default function Sidebar(){
     return (
             <aside className={`
                 ${sideBar ? "w-64" : "w-18"}
-                bg-[#1c1c1c]
+                bg-(--task-bg)
                 transition-all duration-300 ease-in-out
                 shrink-0
                 p-4
