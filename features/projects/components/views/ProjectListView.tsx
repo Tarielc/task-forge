@@ -8,7 +8,6 @@ export default function ProjectListView({
 }:  ViewProps) {
     return (
         <div className={className}>
-            <h1>This is a List view:</h1>
             <table className="w-full">
                 <thead>
                     <tr>

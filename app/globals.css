@@ -21,7 +21,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #111111;
     --background-accent: #353535;
     --foreground: #ededed;
     --foreground-muted: #9ca3af;

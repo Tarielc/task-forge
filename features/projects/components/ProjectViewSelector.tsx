@@ -3,6 +3,7 @@
 import { Task } from "@/features/tasks/task"
 import { parseView, VIEWS, ViewType } from "../view"
 import { useSearchParams } from "next/navigation"
+import { ListIcon } from "lucide-react"
 
 export default function ProjectViewSelector({
     tasks,
@@ -31,8 +32,10 @@ export default function ProjectViewSelector({
                         key={key}
                         onClick={() => selectView(key as ViewType)}
                         aria-pressed={view === key}
+                        className={`flex gap-1 justify-center items-center px-2 py-1 mb-6 rounded-md ${view === key ? "bg-(--background-accent)" : ""}`}
                     >
-                        {value.name}
+                        <value.icon size={16} strokeWidth={1} />
+                        <span className="text-sm">{value.name}</span>
                     </button>
                 ))}
             </div>
