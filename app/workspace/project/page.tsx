@@ -1,7 +1,4 @@
 import CenteredComponent from "@/components/ui/CenteredComponent";
-import { PROJECTS } from "@/features/data/data";
-import Link from "next/link";
-
 
 export default function Project() {
     return (

@@ -1,7 +1,6 @@
 import { UserId } from "../authentication/user"
-import { Task } from "../tasks/task"
 
-type ProjectStatus = 'Planned' | 'Active' | 'Completed' | 'Archived'
+export type ProjectStatus = 'Planned' | 'Active' | 'Completed' | 'Archived'
 
 export type Project = {
     id: string,

@@ -1,3 +1,4 @@
+import CenteredComponent from "@/components/ui/CenteredComponent"
 import { PROJECTS } from "@/features/data/data"
 import ProjectPage from "@/features/projects/components/ProjectPage"
 import { Project } from "@/features/projects/project"
@@ -11,7 +12,7 @@ type Props = {
 
 export default function Page({params}: Props) {
     return(
-        <Suspense fallback={<p>Loading Project...</p>}>
+        <Suspense fallback={<CenteredComponent><p>Loading Project...</p></CenteredComponent>}>
             <ProjectContent params={params} />
         </Suspense>
     )
@@ -25,10 +26,10 @@ async function ProjectContent({params}:Props){
     )
 
     if(!project) {
-        return <div>Project Not Found</div>
+        return <CenteredComponent><div>Project Not Found</div></CenteredComponent>
     }
 
     return (
-        <ProjectPage proj={project}/>
+        <ProjectPage project={project}/>
     )
 }
