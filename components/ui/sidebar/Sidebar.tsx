@@ -6,57 +6,53 @@ import { PROJECTS } from "@/features/data/data"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-export type NavItem = {
+type NavLinkItem = {
     name: string,
-    icon: LucideIcon | null,
-    
-} & (
-    | {
+    icon: LucideIcon,
+    href: string,
+    children?: never
+}
+type NavGroupItem = {
+    name: string,
+    icon: LucideIcon,
+    href?: never,
+    children: {
+        id: string,
+        name: string,
         href: string,
-        children?: never
-    }
-    | {
-        href?: never,
-        children: {
-            id: string,
-            name: string,
-            href: string,
-        }[]
-    }
-)
-    
-    
+    }[]
+}
 
+export type NavItem = NavLinkItem | NavGroupItem
 
-const NAVIGATION: NavItem[] = [
-    {
-        name: "Inbox",
-        href: "/workspace/inbox",
-        icon: Inbox,
-    },
-    {
-        name: "Project", // TODO: after adding database, modify to make this code part safe
-        children: PROJECTS.map(project => ({
-            id: project.id,
-            name: project.name,
-            href: `/workspace/project/${project.id}`
-        })),
-        icon: Folder,
-    },
-    {
-        name: "People",
-        href: "/workspace/people",
-        icon: Users,
-    },
-    {
-        name: "Settings",
-        href: "/workspace/settings",
-        icon: Settings,
-    }
-]
+type SidebarProps = {
+    workspaceId: string
+    projects: { id: string; name: string }[]
+}
 
-export default function Sidebar(){
+function buildNavigation({workspaceId, projects}: SidebarProps): NavItem[] {
+    const base = `/workspace/${workspaceId}`
+
+    return [
+        { name: "Inbox", href: `${base}/inbox`, icon: Inbox},
+        {
+            name: "Projects",
+            icon: Folder,
+            children: projects.map(p => ({id: p.id, name: p.name, href: `${base}/${p.id}`}))
+        },
+        { name: "People", href: `${base}/people`, icon: Users},
+        { name: "Settings", href: `${base}/settings`, icon: Settings},
+        
+    ]
+}
+
+export default function Sidebar({
+    workspaceId,
+    projects,
+}: SidebarProps) {
     const [sideBar, setSideBar] = useState(true)
+    const pathname = usePathname()
+    const navigation = buildNavigation({workspaceId, projects})
 
     return (
             <aside className={`
@@ -66,45 +62,24 @@ export default function Sidebar(){
                 shrink-0
                 p-4
             `}>
-                <button onClick={() => setSideBar(prev => !prev)} className="pb-12">
+                <button
+                    onClick={() => setSideBar(prev => !prev)}
+                    aria-label={sideBar ? "Collapse sidebar" : "Extend sidebar"}
+                    className="pb-12"
+                >
                     {sideBar ? <PanelLeftClose size={24} /> : <PanelLeftOpen size={24} />}
                 </button>
 
-                <Suspense fallback={<div>Loading...</div>}>
-                    <NavigationComponent sideBar={sideBar} />
-                </Suspense>
+                <nav>
+                    <ul className="flex flex-col gap-2">
+                        {navigation.map(item => (
+                            item.children
+                                ? <ExpandableNav key={item.name} item={item} sideBar={sideBar} pathname={pathname} />
+                                : <NavLink key={item.name} item={item} sideBar={sideBar} pathname={pathname} />
+                        ))}
+                    </ul>
+                </nav>
             </aside>
-    )
-}
-
-function NavigationComponent({sideBar}:{sideBar:boolean}) {
-
-    const pathname = usePathname()
-
-    return(
-        <div>
-            <ul className="flex flex-col gap-2">
-                {NAVIGATION.map(item => (
-                    item.children
-                        ? (
-                            <ExpandableNav
-                                key={item.name}
-                                item={item}
-                                sideBar={sideBar}
-                                pathname={pathname}
-                            />
-                        )
-                        : (
-                            <NavLink
-                                key={item.name}
-                                item={item}
-                                sideBar={sideBar}
-                                pathname={pathname}
-                            />
-                        )
-                ))}
-            </ul>
-        </div>
     )
 }
 
@@ -157,9 +132,6 @@ function ExpandableNav({
     const [isExtended, setIsExtended] = useState(true)
 
     const Icon = item.icon
-    const isActive = item.children?.some(
-        child => pathname === child.href
-    )
 
     return(
         <>
