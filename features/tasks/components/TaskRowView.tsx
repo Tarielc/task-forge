@@ -20,10 +20,7 @@ export default function TaskRowView({
     if(isEditing) {
         return (
             <tr>
-                <td colSpan={6}><TaskForm action={saveTask} task={task} /></td>
-                <td>
-                    <button type="button" onClick={() => setIsEditing(false)}>cancel</button>
-                </td>
+                <td colSpan={7}><TaskForm action={saveTask} variant={"row"} task={task}  onCancel={() => setIsEditing(false)} /></td>
             </tr>
         )
     }

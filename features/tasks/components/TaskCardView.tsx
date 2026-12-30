@@ -21,10 +21,7 @@ export default function TaskCardView({
     return (
         <article className="w-full p-4 bg-(--task-bg) shadow-xs rounded-lg">
             {isEditing ? (
-                    <div>
-                        <TaskForm action={saveTask} task={task} />
-                        <button type="button" onClick={() => setIsEditing(false)}>cancel</button>
-                    </div>
+                    <TaskForm action={saveTask} variant={"card"} task={task} onCancel={() => setIsEditing(false)} />
                 ) : (
                     <div>
                         <h2 className="font-semibold text-md">{task.title}</h2>

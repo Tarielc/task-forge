@@ -17,6 +17,7 @@ export default function ProjectListView({
                         <th scope="col">Due Date</th>
                         <th scope="col">Assignees</th>
                         <th scope="col">Last Update</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
