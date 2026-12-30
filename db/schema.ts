@@ -11,8 +11,8 @@ export const users = pgTable("users", {
 export const workspaces = pgTable("workspaces", {
     id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
     name: text("name").notNull(),
-    ownerId: text("owner_id").notNull().references(() => users.id),
     description: text("description").notNull(),
+    ownerId: text("owner_id").notNull().references(() => users.id),
 })
 
 
