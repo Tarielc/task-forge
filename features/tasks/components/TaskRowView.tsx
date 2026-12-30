@@ -4,7 +4,8 @@ import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
-import DeleteTaskButton from "./DeleteTaskButton"
+import DeleteButton from "./DeleteButton"
+import EditButton from "./EditButton"
 
 export default function TaskRowView({
     task
@@ -35,9 +36,9 @@ export default function TaskRowView({
             <td>{task.dueDate ? task.dueDate.toString() : "None" }</td>
             <td>{task.assignees ? task.assignees.map(assignee => (<span>{assignee.id}</span>)) : "No Assignees" }</td>
             <td>{task.updatedAt.toString()}</td>
-            <td>
-                <button type="button" onClick={() => setIsEditing(true)}>edit</button>
-                <DeleteTaskButton task={task} />
+            <td className="flex gap-2 justify-center items-center">
+                <EditButton onEdit={() => setIsEditing(true)} />
+                <DeleteButton task={task} />
             </td>
         </tr>
     )

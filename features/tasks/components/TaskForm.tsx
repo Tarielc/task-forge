@@ -1,5 +1,7 @@
 import { createTask } from "../actions";
 import { Task, TASK_PRIORITIES, TASK_STATUSES } from "../task";
+import CancelButton from "./CancelButton";
+import SaveButton from "./SaveButton";
 
 
 const VARIANTS = {
@@ -49,8 +51,8 @@ export default function TaskForm({
 
             <input name="dueDate" aria-label="Due Date" type="date" defaultValue={task?.dueDate?.toISOString().slice(0, 10)} />
 
-            <button type="submit">Save</button>
-            {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
+            <SaveButton />
+            {onCancel && <CancelButton onCancel={onCancel}/>}
         </form>
     )
 }

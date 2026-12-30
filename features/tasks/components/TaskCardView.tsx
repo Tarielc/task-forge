@@ -2,10 +2,10 @@
 
 import { startTransition, useState } from "react"
 import { Task } from "../task"
-import CenteredComponent from "@/components/ui/CenteredComponent"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
-import DeleteTaskButton from "./DeleteTaskButton"
+import EditButton from "./EditButton"
+import DeleteButton from "./DeleteButton"
 
 export default function TaskCardView({
     task
@@ -32,8 +32,10 @@ export default function TaskCardView({
                             <span>{task.dueDate ? task.dueDate.toDateString() : "None"}</span>
                         </div>
                         <p>{task.description}</p>
-                        <button type="button" onClick={() => setIsEditing(true)}>Edit</button>
-                        <DeleteTaskButton task={task} />
+                        <div className="flex gap-2 mt-2">
+                            <EditButton onEdit={() => setIsEditing(true)} />
+                            <DeleteButton task={task} />
+                        </div>
                     </div>
                 )
             }
