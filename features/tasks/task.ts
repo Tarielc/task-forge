@@ -6,7 +6,14 @@ export const TASK_STATUSES = [
     'Done'
 ] as const
 export type TaskStatus =  typeof TASK_STATUSES[number]
-type TaskPriority = 'Low' | 'Medium' | 'High' | 'Highest'
+
+export const TASK_PRIORITIES = [
+    'Low',
+    'Medium',
+    'High',
+    'Highest'
+] as const
+export type TaskPriority = typeof TASK_PRIORITIES[number]
 
 export type Task = {
     id: string,

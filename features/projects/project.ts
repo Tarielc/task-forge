@@ -1,6 +1,19 @@
 import { UserId } from "../authentication/user"
 
-export type ProjectStatus = 'Planned' | 'Active' | 'Completed' | 'Archived'
+
+export const PROJECT_STATUSES = [
+    'Planned',
+    'Active',
+    'Completed',
+    'Archived'
+] as const
+export type ProjectStatus = typeof PROJECT_STATUSES[number]
+
+export const PROJECT_ROLES = [
+    'moderator',
+    'member'
+] as const
+export type ProjectRole = typeof PROJECT_ROLES[number]
 
 export type Project = {
     id: string,
