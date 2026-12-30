@@ -1,0 +1,35 @@
+"use server"
+
+import { db } from "@/db"
+import { TASK_PRIORITIES, TASK_STATUSES } from "./task"
+import { tasks } from "@/db/schema"
+import { refresh } from "next/cache"
+
+function readTaskForm(projectId: string, formData: FormData) {
+    const title = String(formData.get("title") ?? "").trim()
+    const description = String(formData.get("description") ?? "").trim()
+    const status = TASK_STATUSES.find(status => status === formData.get("status"))
+    const priority = TASK_PRIORITIES.find(priority => priority === formData.get("priority"))
+    const dueDate = String(formData.get("dueDate") ?? "")
+
+    if (!title) throw new Error("Title is required")
+    if (!status || !priority) throw new Error("Invalid status or priority")
+
+    return {
+        title,
+        description,
+        projectId,
+        status,
+        priority,
+        dueDate: dueDate ? new Date(dueDate) : null,
+        createdBy: "user1"
+    }
+}
+
+export async function createTask(projectId: string, formData: FormData) {
+    const task = readTaskForm(projectId, formData)
+    const [insertedTask] = await db.insert(tasks).values(task).returning()
+    console.log(`[ Task Insertion ] user1 inserted a task: ${insertedTask.id}`)
+
+    refresh()
+}
