@@ -1,6 +1,4 @@
 import { Project } from "../project"
-import { Task } from "@/features/tasks/task"
-import { TASKS } from "@/features/data/data"
 import ProjectViewSelector from "./ProjectViewSelector"
 import { fetchTasks } from "@/features/data/fetchData"
 

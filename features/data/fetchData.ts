@@ -1,35 +1,60 @@
+import { db } from "@/db";
 import { Project } from "../projects/project";
 import { View, VIEWS } from "../projects/view";
 import { Task } from "../tasks/task";
 import { Workspace } from "../workspace/workspace";
-import { PROJECTS, TASKS, WORKSPACES } from "./data";
+import { projects, tasks, userTask, workspaces } from "@/db/schema";
+import { eq, inArray } from "drizzle-orm";
+import { connection } from "next/server";
 
 // ---------- Singles ----------
 export async function getWorkspace(workspaceId: string): Promise<Workspace | undefined> {
-    return WORKSPACES.find(workspace => workspace.id === workspaceId)
+    const [workspace] = await db.select().from(workspaces).where(eq(workspaces.id, workspaceId))
+    
+    return workspace
 }
 
 export async function getProject(projectId: string): Promise<Project | undefined> {
-    return PROJECTS.find(project => project.id === projectId)
+    const [project] = await db.select().from(projects).where(eq(projects.id, projectId))
+
+    return project
 }
 
 export async function getTask(taskId: string): Promise<Task | undefined> {
-    return TASKS.find(task => task.id === taskId)
+    const [row] = await db.select().from(tasks).where(eq(tasks.id, taskId))
+    if (!row) return undefined
+    
+    const links = await db.select().from(userTask).where(eq(
+        userTask.taskId, row.id
+    ))
+
+    return {
+        ...row,
+        assignees: links.map(link => ({ id: link.userId }))
+    }
 }
 
 // ---------- Arrays ----------
 export async function fetchWorkspaces(): Promise<Workspace[] | undefined> {
-    return WORKSPACES
+    await connection()  // read on each request, not at build time
+
+    return db.select().from(workspaces)
 }
 
 export async function fetchProjects(workspace: Workspace): Promise<Project[] | undefined> {
-    return workspace.projectIds
-        .map(id => PROJECTS.find(project => project.id === id))
-        .filter(((project): project is Project => project !== undefined))
+    return db.select().from(projects).where(eq(projects.workspaceId, workspace.id))
 }
 
 export async function fetchTasks(project: Project): Promise<Task[]> {
-    return project.taskIds
-        .map(id => TASKS.find(task => task.id === id))
-        .filter(((task): task is Task => task !== undefined))
+    const rows = await db.select().from(tasks).where(eq(tasks.projectId, project.id))
+    const links = await db.select().from(userTask).where(
+        inArray(userTask.taskId, rows.map(task => task.id))
+    )
+
+    return rows.map(task => ({
+        ...task,
+        assignees: links
+            .filter(link => link.taskId === task.id)
+            .map(link => ({id: link.userId}))
+    }))
 }

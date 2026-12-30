@@ -1,3 +1,4 @@
+import { workspaces } from "@/db/schema";
 import { UserId } from "../authentication/user";
 
 export const WORKSPACE_ROLES = [
@@ -6,14 +7,8 @@ export const WORKSPACE_ROLES = [
 ] as const
 export type WorkspaceRole = typeof WORKSPACE_ROLES[number]
 
-export type Workspace = {
-    id: string,
-    name: string,
-    description: string,
-    projectIds: string[],
-    owner: UserId,
-    members: UserId[],
-}
+export type Workspace = typeof workspaces.$inferSelect
+export type NewWorkspace = typeof workspaces.$inferInsert
 
 export type WorkspacePageProps = {
     params: Promise<{

@@ -1,8 +1,7 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { useState } from "react"
 import { PanelLeftClose, PanelLeftOpen, Inbox, Folder, Users, LucideIcon, Settings, ChevronDown, ChevronRight } from "lucide-react"
-import { PROJECTS } from "@/features/data/data"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 

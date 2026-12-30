@@ -1,4 +1,3 @@
-import { TASKS } from "@/features/data/data"
 import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
 
