@@ -1,14 +1,33 @@
+"use client"
+import { startTransition, useState } from "react"
 import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
+import { editTask } from "../actions"
+import TaskForm from "./TaskForm"
 
 export default function TaskRowView({
     task
 }: {
     task: Task
 }) {
-    if(!task) {
-        return <CenteredComponent><div>Invalid Task ID.</div></CenteredComponent>
+    const [isEditing, setIsEditing] = useState(false)
+
+    async function saveTask(formData: FormData){
+        await editTask(task.id, formData)
+        startTransition(() => setIsEditing(false))
     }
+
+    if(isEditing) {
+        return (
+            <tr>
+                <td colSpan={6}><TaskForm action={saveTask} task={task} /></td>
+                <td>
+                    <button type="button" onClick={() => setIsEditing(false)}>cancel</button>
+                </td>
+            </tr>
+        )
+    }
+    
 
     return (
         <tr>
@@ -18,6 +37,9 @@ export default function TaskRowView({
             <td>{task.dueDate ? task.dueDate.toString() : "None" }</td>
             <td>{task.assignees ? task.assignees.map(assignee => (<span>{assignee.id}</span>)) : "No Assignees" }</td>
             <td>{task.updatedAt.toString()}</td>
+            <td>
+                <button type="button" onClick={() => setIsEditing(true)}>edit</button>
+            </td>
         </tr>
     )
 }

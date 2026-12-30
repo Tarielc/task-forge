@@ -4,8 +4,9 @@ import { db } from "@/db"
 import { TASK_PRIORITIES, TASK_STATUSES } from "./task"
 import { tasks } from "@/db/schema"
 import { refresh } from "next/cache"
+import { eq } from "drizzle-orm"
 
-function readTaskForm(projectId: string, formData: FormData) {
+function readTaskForm(formData: FormData) {
     const title = String(formData.get("title") ?? "").trim()
     const description = String(formData.get("description") ?? "").trim()
     const status = TASK_STATUSES.find(status => status === formData.get("status"))
@@ -18,18 +19,39 @@ function readTaskForm(projectId: string, formData: FormData) {
     return {
         title,
         description,
-        projectId,
         status,
         priority,
         dueDate: dueDate ? new Date(dueDate) : null,
-        createdBy: "user1"
     }
 }
 
 export async function createTask(projectId: string, formData: FormData) {
-    const task = readTaskForm(projectId, formData)
-    const [insertedTask] = await db.insert(tasks).values(task).returning()
+    const task = {
+        ...readTaskForm(formData),
+        projectId,
+        createdBy: "user1"
+    }
+    
+    const [insertedTask] = await db
+        .insert(tasks)
+        .values(task)
+        .returning()
+    
     console.log(`[ Task Insertion ] user1 inserted a task: ${insertedTask.id}`)
+
+    refresh()
+}
+
+export async function editTask(taskId: string, formData: FormData) {
+    const task = readTaskForm(formData)
+
+    const [updatedTask] = await db
+        .update(tasks)
+        .set(task)
+        .where(eq(tasks.id, taskId))
+        .returning()
+
+    console.log(`[ Task Update ] user1 updated a task: ${updatedTask.id}`)
 
     refresh()
 }
