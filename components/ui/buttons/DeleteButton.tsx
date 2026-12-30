@@ -1,6 +1,6 @@
 import { useTransition } from "react";
-import { Task } from "../task";
-import { deleteTask } from "../actions";
+import { Task } from "../../../features/tasks/task";
+import { deleteTask } from "../../../features/tasks/actions";
 import { Trash } from "lucide-react";
 
 export default function DeleteButton({

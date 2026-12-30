@@ -1,7 +1,7 @@
 import { createTask } from "../actions";
 import { Task, TASK_PRIORITIES, TASK_STATUSES } from "../task";
-import CancelButton from "./CancelButton";
-import SaveButton from "./SaveButton";
+import CancelButton from "../../../components/ui/buttons/CancelButton";
+import SaveButton from "../../../components/ui/buttons/SaveButton";
 
 
 const VARIANTS = {

@@ -4,8 +4,8 @@ import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
-import DeleteButton from "./DeleteButton"
-import EditButton from "./EditButton"
+import DeleteButton from "../../../components/ui/buttons/DeleteButton"
+import EditButton from "../../../components/ui/buttons/EditButton"
 
 export default function TaskRowView({
     task

@@ -4,8 +4,8 @@ import { startTransition, useState } from "react"
 import { Task } from "../task"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
-import EditButton from "./EditButton"
-import DeleteButton from "./DeleteButton"
+import EditButton from "../../../components/ui/buttons/EditButton"
+import DeleteButton from "../../../components/ui/buttons/DeleteButton"
 
 export default function TaskCardView({
     task
