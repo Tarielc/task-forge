@@ -4,6 +4,7 @@ import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
+import DeleteTaskButton from "./DeleteTaskButton"
 
 export default function TaskRowView({
     task
@@ -36,6 +37,7 @@ export default function TaskRowView({
             <td>{task.updatedAt.toString()}</td>
             <td>
                 <button type="button" onClick={() => setIsEditing(true)}>edit</button>
+                <DeleteTaskButton task={task} />
             </td>
         </tr>
     )

@@ -5,6 +5,7 @@ import { Task } from "../task"
 import CenteredComponent from "@/components/ui/CenteredComponent"
 import { editTask } from "../actions"
 import TaskForm from "./TaskForm"
+import DeleteTaskButton from "./DeleteTaskButton"
 
 export default function TaskCardView({
     task
@@ -32,6 +33,7 @@ export default function TaskCardView({
                         </div>
                         <p>{task.description}</p>
                         <button type="button" onClick={() => setIsEditing(true)}>Edit</button>
+                        <DeleteTaskButton task={task} />
                     </div>
                 )
             }

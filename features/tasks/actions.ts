@@ -51,7 +51,24 @@ export async function editTask(taskId: string, formData: FormData) {
         .where(eq(tasks.id, taskId))
         .returning()
 
+    if (!updatedTask) throw new Error("Task not found")
+
     console.log(`[ Task Update ] user1 updated a task: ${updatedTask.id}`)
+
+    refresh()
+}
+
+export async function deleteTask(taskId: string) {
+    const [deletedTask] = await db
+        .delete(tasks)
+        .where(eq(tasks.id, taskId))
+        .returning()
+
+    if (deletedTask) {
+        console.log(`[ Task Deletion ] user1 deleted a task: ${deletedTask.id}`)
+    } else {
+        console.log(`[ Task Deletion ] user1 failed to delete task: ${taskId}`)
+    }
 
     refresh()
 }
